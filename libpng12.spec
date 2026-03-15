@@ -2,7 +2,7 @@ Summary:	PNG library version 1.2.x
 Summary(pl.UTF-8):	Biblioteka PNG w wersji 1.2.x
 Name:		libpng12
 Version:	1.2.59
-Release:	1
+Release:	2
 Epoch:		2
 License:	distributable
 Group:		Libraries

@@ -2,14 +2,14 @@
 +++ libpng-1.2.21/scripts/makefile.gcmmx	2007-10-08 19:55:00.000000000 +0200
 @@ -70,8 +70,8 @@
  #	-m486 -malign-double -ffast-math \
- #	$(ALIGN) -funroll-loops -funroll-all-loops -fomit-frame-pointer 
- 
+ #	$(ALIGN) -funroll-loops -funroll-all-loops -fomit-frame-pointer
+
 -LDFLAGS=-L. -Wl,-rpath,. -L$(ZLIBLIB) -Wl,-rpath,$(ZLIBLIB) -lpng12 -lz -lm
 -LDFLAGS_A=-L$(ZLIBLIB) -Wl,-rpath,$(ZLIBLIB) libpng.a -lz -lm
 +LDFLAGS=-L. -lpng12 -lz -lm
 +LDFLAGS_A=libpng.a -lz -lm
- 
- 
+
+
  INCPATH=$(prefix)/include
 @@ -124,7 +124,7 @@
  	echo I_opts=\"-I$(INCPATH)/$(LIBNAME)\"; \
@@ -31,14 +31,14 @@
 --- libpng-1.2.21/scripts/makefile.linux~	2007-10-08 19:52:12.000000000 +0200
 +++ libpng-1.2.21/scripts/makefile.linux	2007-10-08 19:56:43.000000000 +0200
 @@ -50,8 +50,8 @@
- CFLAGS=-I$(ZLIBINC) -Wall $(OPT_FLAGS) -funroll-loops \
+ CFLAGS=-I$(ZLIBINC) -W -Wall $(OPT_FLAGS) -DPNG_NO_MMX_CODE \
  	$(ALIGN) # $(WARNMORE) -g -DPNG_DEBUG=5
- 
+
 -LDFLAGS=-L. -Wl,-rpath,. -L$(ZLIBLIB) -Wl,-rpath,$(ZLIBLIB) -lpng12 -lz -lm
 -LDFLAGS_A=-L$(ZLIBLIB) -Wl,-rpath,$(ZLIBLIB) libpng.a -lz -lm
 +LDFLAGS=-L. -lpng12 -lz -lm
 +LDFLAGS_A=libpng.a -lz -lm
- 
+
  INCPATH=$(prefix)/include
  LIBPATH=$(exec_prefix)/lib
 @@ -102,7 +102,7 @@
