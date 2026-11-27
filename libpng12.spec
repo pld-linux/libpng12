@@ -2,7 +2,7 @@ Summary:	PNG library version 1.2.x
 Summary(pl.UTF-8):	Biblioteka PNG w wersji 1.2.x
 Name:		libpng12
 Version:	1.2.59
-Release:	2
+Release:	3
 Epoch:		2
 License:	distributable
 Group:		Libraries
@@ -15,6 +15,10 @@ Patch3:		libpng-export_old.patch
 Patch4:		libpng-revert.patch
 Patch5:		http://downloads.sourceforge.net/libpng-apng/libpng-%{version}-apng.patch.gz
 # Patch5-md5:	d8cea50b4e4b248391d26b14f3d5dfd2
+Patch6:		libpng12-CVE-2026-25646.patch
+Patch7:		libpng12-CVE-2025-64505.patch
+Patch8:		libpng12-CVE-2026-33416.patch
+Patch9:		libpng12-CVE-2026-34757.patch
 URL:		http://www.libpng.org/pub/png/libpng.html
 BuildRequires:	rpmbuild(macros) >= 1.213
 BuildRequires:	tar >= 1:1.22
@@ -83,6 +87,10 @@ xzcat -dc %{SOURCE0} | tar xf - -C ..
 %patch -P3 -p1
 %patch -P4 -p1
 %patch -P5 -p1
+%patch -P6 -p1
+%patch -P7 -p1
+%patch -P8 -p1
+%patch -P9 -p1
 
 %build
 %configure
@@ -117,15 +125,15 @@ rm -rf $RPM_BUILD_ROOT
 %doc ANNOUNCE CHANGES KNOWNBUG README LICENSE
 %attr(755,root,root) %{_libdir}/libpng12.so.*.*.*
 %attr(755,root,root) %{_libdir}/libpng.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libpng12.so.0
+%ghost %{_libdir}/libpng12.so.0
 # alternative soname (symlink in PLD, so must be packaged)
-%attr(755,root,root) %{_libdir}/libpng.so.3
+%{_libdir}/libpng.so.3
 
 %files devel
 %defattr(644,root,root,755)
 %doc *.txt
 %attr(755,root,root) %{_bindir}/libpng12-config
-%attr(755,root,root) %{_libdir}/libpng12.so
+%{_libdir}/libpng12.so
 %{_pkgconfigdir}/libpng12.pc
 %{_includedir}/libpng12
 
